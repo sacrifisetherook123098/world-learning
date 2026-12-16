@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141318">
+  <title>World — Learn the world</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="homeLink"><span class="brand-mark">W</span><span>WORLD</span></a>
+    <div class="top-meta"><span class="streak">🔥 <b id="streakCount">0</b><small>dagen</small></span></div>
+  </header>
+
+  <main>
+    <section id="homeView" class="view">
+      <div class="hero">
+        <p class="eyebrow">JOUW WERELDWIJDE LEEROMGEVING</p>
+        <h1>Leer de wereld.<br><span>Land voor land.</span></h1>
+        <p class="subheading">Leer vlaggen herkennen en ontdek waar landen liggen.</p>
+      </div>
+      <div class="module-grid">
+        <article class="module-group">
+          <div class="group-heading"><span class="group-number">01</span><h2>Vlaggen</h2></div>
+          <button class="module-card" data-mode="flags-learn"><span><strong>Vlaggen leren</strong><small>Bekijk vlaggen en onthul de landen.</small></span><i>→</i></button>
+          <button class="module-card" data-mode="flags-quiz"><span><strong>Vlaggen overhoren</strong><small>Herken de vlag en typ de landnaam.</small></span><i>→</i></button>
+        </article>
+        <article class="module-group">
+          <div class="group-heading"><span class="group-number">02</span><h2>Topografie</h2></div>
+          <button class="module-card" data-mode="map-learn"><span><strong>Ligging leren</strong><small>Ontdek landen op de wereldkaart.</small></span><i>→</i></button>
+          <button class="module-card" data-mode="map-quiz"><span><strong>Ligging overhoren</strong><small>Wijs landen aan op de kaart of benoem ze.</small></span><i>→</i></button>
+        </article>
+        <article class="module-group">
+          <div class="group-heading"><span class="group-number">03</span><h2>Per continent</h2></div>
+          <button class="module-card" data-mode="continent-learn"><span><strong>Vlaggen leren</strong><small>Leer vlaggen per continent.</small></span><i>→</i></button>
+          <button class="module-card" data-mode="continent-quiz"><span><strong>Vlaggen overhoren</strong><small>Oefen gericht per continent.</small></span><i>→</i></button>
+        </article>
+      </div>
+      <div class="home-footer"><div><span class="eyebrow">JOUW VOORTGANG</span><strong id="totalDone">0</strong><small>vragen goed beantwoord</small></div><div class="progress-track"><span id="overallProgress"></span></div></div>
+    </section>
+
+    <section id="studyView" class="view hidden">
+      <div class="study-top"><button class="back-button" id="backButton">← Terug</button><span id="modeLabel" class="eyebrow">VLAGGEN LEREN</span><span id="counter" class="counter">1 / 1</span></div>
+      <div class="session-progress"><span id="sessionProgress"></span></div>
+      <div id="continentPicker" class="continent-picker hidden">
+        <label for="continentSelect">Kies een continent</label>
+        <select id="continentSelect"><option value="all">Alle continenten</option><option>Afrika</option><option>Azië</option><option>Europa</option><option>Noord-Amerika</option><option>Zuid-Amerika</option><option>Oceanië</option></select>
+        <button id="startContinent" class="primary-button">Start</button>
+      </div>
+      <div id="flashcard" class="flashcard">
+        <div id="flagImage" class="flag-image">🌍</div>
+        <p id="promptText" class="prompt-text">Klaar om te leren?</p>
+        <p id="hintText" class="hint-text"></p>
+        <div id="answerReveal" class="answer-reveal hidden"></div>
+      </div>
+      <div id="answerArea" class="answer-area">
+        <input id="answerInput" type="text" autocomplete="off" placeholder="Typ de naam van het land…">
+        <button id="submitAnswer" class="primary-button">Controleer <span>↵</span></button>
+      </div>
+      <div id="learnControls" class="learn-controls hidden">
+        <button id="revealAnswer" class="primary-button">Toon antwoord <span>↵</span></button>
+        <button id="nextCard" class="secondary-button hidden">Volgende land →</button>
+      </div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+      <div id="mapWrap" class="map-wrap hidden"><svg id="worldMap" viewBox="0 0 960 500" role="img" aria-label="Interactieve wereldkaart"></svg></div>
+      <div id="mapPrompt" class="map-prompt hidden"></div>
+      <div id="mapTextArea" class="answer-area hidden"><input id="mapAnswer" type="text" placeholder="Welk land is gemarkeerd?"><button id="mapSubmit" class="primary-button">Controleer <span>↵</span></button></div>
+      <div id="sessionEnd" class="session-end hidden"><h2>Sessie afgerond</h2><p id="sessionSummary"></p><button class="primary-button" id="returnHome">Terug naar overzicht</button></div>
+    </section>
+  </main>
+  <footer><span>WORLD</span><span>Leer de wereld, stap voor stap.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
